@@ -14,16 +14,295 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      attempts: {
+        Row: {
+          key: string
+          ts: string
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          ts?: string
+        }
+        Update: {
+          key?: string
+          ts?: string
+        }
+        Relationships: []
+      }
+      conversions: {
+        Row: {
+          amount_zar: number
+          created_at: string
+          id: string
+          lead_id: string
+          partner_id: string
+          seq: number
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_zar: number
+          created_at?: string
+          id?: string
+          lead_id: string
+          partner_id: string
+          seq: number
+          status?: string
+        }
+        Update: {
+          amount_zar?: number
+          created_at?: string
+          id?: string
+          lead_id?: string
+          partner_id?: string
+          seq?: number
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversions_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: true
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversions_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      leads: {
+        Row: {
+          business_type: string | null
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+          partner_id: string | null
+          phone: string
+          ref_captured_at: string | null
+          ref_code: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_type?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          name: string
+          partner_id?: string | null
+          phone: string
+          ref_captured_at?: string | null
+          ref_code?: string | null
+          status?: string
+        }
+        Update: {
+          business_type?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          partner_id?: string | null
+          phone?: string
+          ref_captured_at?: string | null
+          ref_code?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leads_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partners: {
+        Row: {
+          channel: string
+          code: string | null
+          created_at: string
+          email: string
+          id: string
+          name: string
+          payout_method: string
+          phone: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel: string
+          code?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          payout_method: string
+          phone: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          channel?: string
+          code?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          payout_method?: string
+          phone?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      projects: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          sort_order: number
+          thumb_key: string | null
+          url: string
+          visible: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          name: string
+          sort_order: number
+          thumb_key?: string | null
+          url: string
+          visible?: boolean
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          sort_order?: number
+          thumb_key?: string | null
+          url?: string
+          visible?: boolean
+        }
+        Relationships: []
+      }
+      settings: {
+        Row: {
+          key: string
+          value: string
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          value: string
+        }
+        Update: {
+          key?: string
+          value?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_valid_referral_code: { Args: { p_code: string }; Returns: boolean }
+      mask_lead_name: { Args: { p_name: string }; Returns: string }
+      partner_dashboard: { Args: Record<PropertyKey, never>; Returns: Json }
+      partner_dashboard_for_user: { Args: { p_user_id: string }; Returns: Json }
+      record_lead_deposit: { Args: { p_lead_id: string }; Returns: string }
+      record_lead_deposit_for_admin: {
+        Args: { p_admin_user_id: string; p_lead_id: string }
+        Returns: string
+      }
+      register_partner: {
+        Args: {
+          p_channel: string
+          p_name: string
+          p_payout_method: string
+          p_phone: string
+        }
+        Returns: string
+      }
+      register_partner_for_user: {
+        Args: {
+          p_channel: string
+          p_name: string
+          p_payout_method: string
+          p_phone: string
+          p_user_id: string
+        }
+        Returns: string
+      }
+      reorder_projects: { Args: { p_ids: string[] }; Returns: boolean }
+      reorder_projects_for_admin: {
+        Args: { p_admin_user_id: string; p_ids: string[] }
+        Returns: boolean
+      }
+      reverse_conversion: {
+        Args: { p_conversion_id: string }
+        Returns: boolean
+      }
+      reverse_conversion_for_admin: {
+        Args: { p_admin_user_id: string; p_conversion_id: string }
+        Returns: boolean
+      }
+      submit_quote: {
+        Args: {
+          p_business_type: string
+          p_email: string
+          p_message: string
+          p_name: string
+          p_phone: string
+          p_rate_key: string
+          p_ref_captured_at: string
+          p_ref_code: string
+          p_website: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "partner"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +429,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "partner"],
+    },
   },
 } as const

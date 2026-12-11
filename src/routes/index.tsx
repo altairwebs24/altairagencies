@@ -1,23 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { AgencyHomePage } from "@/components/agency-pages";
+import { publicProjectsQueryOptions } from "@/lib/public.functions";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  loader: ({ context }) => context.queryClient.ensureQueryData(publicProjectsQueryOptions),
+  head: () => ({
+    meta: [
+      { title: "ALTAIRAGENCY24 | Website design and development" },
+      { name: "description", content: "Altairagency24 designs and builds websites for businesses that want to look credible, be found online, and win customers." },
+      { property: "og:title", content: "ALTAIRAGENCY24 | Website design and development" },
+      { property: "og:description", content: "Websites that make your business look credible, easy to find, and ready for customers." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: AgencyHomePage,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

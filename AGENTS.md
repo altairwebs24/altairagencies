@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep public agency pages in top-level TanStack routes and the shared shell, with protected operations in authenticated server functions, roles in `user_roles`, and commission calculations in database functions. Why: preserve public discoverability while keeping private records and payouts server-controlled.

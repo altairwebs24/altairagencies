@@ -2,18 +2,96 @@
   "source": "code-archive",
   "source_artifact": "altairagency24.zip",
   "capabilities": [
-    {"capability":"application code, routes, and assets","source":"Cloudflare Worker static site","outcome":"Recreate the public agency site, quote workflow, portfolio, partner program, dashboards, and admin tools in Lovable","status":"in_progress","next_action":"Build and verify the complete preview experience"},
-    {"capability":"database schema","source":"Cloudflare D1 schema.sql","outcome":"Migrate application tables and access rules to Lovable Cloud","status":"pending","next_action":"Enable Lovable Cloud and implement the schema"},
-    {"capability":"application records","source":"D1; no record export attached; schema contains 13 portfolio seed rows and the partner package price","outcome":"Include the supplied seed rows; existing leads, partners, conversions, and other records remain pending","status":"pending","next_action":"After preview, request sanitized CSV or JSON table exports from the original D1 database"},
-    {"capability":"authentication identities","source":"D1 users and sessions; no export attached","outcome":"Replace sign-in with Lovable authentication; preserve identity/profile data only after export and verified account matching; old passwords and sessions do not migrate","status":"pending","next_action":"Request original user export after preview and verify first-login email/password setup"},
-    {"capability":"authorization","source":"Worker admin-email and partner-role checks","outcome":"Rebuild server-validated admin and partner roles with role rows separate from user profiles","status":"in_progress","next_action":"Implement and test role-scoped access in Lovable Cloud"},
-    {"capability":"uploaded file bytes","source":"R2 thumbnail bucket; no object export attached; archive includes the agency logo","outcome":"Migrate the supplied logo; no existing uploaded project thumbnails are available","status":"in_progress","next_action":"Store the logo as a project asset and request thumbnail exports only if they exist"},
-    {"capability":"external providers","source":"Source code and wrangler.jsonc","outcome":"No payment, email, analytics, or other external application provider detected; retain WhatsApp, Instagram, TikTok, and portfolio links","status":"verified","next_action":"None"},
-    {"capability":"public endpoints","source":"Worker /api handlers","outcome":"Replace app-internal JSON APIs with protected server functions while retaining public quote, referral validation, and portfolio behavior","status":"in_progress","next_action":"Implement and verify caller checks and public/private data boundaries"},
-    {"capability":"callbacks and webhooks","source":"Source routes and configuration","outcome":"None detected","status":"verified","next_action":"None"},
-    {"capability":"schedules and triggers","source":"Source routes and configuration","outcome":"None detected","status":"verified","next_action":"None"},
-    {"capability":"secrets","source":"Cloudflare Worker configuration","outcome":"Replace the one-time ADMIN_SETUP_CODE bootstrap with verified admin account setup; no source secret value was included","status":"in_progress","next_action":"Use the source admin email and verified Lovable authentication; no secret values requested"},
-    {"capability":"cutover","source":"Cloudflare deployment and domain configuration","outcome":"Keep the current source deployment and domain untouched until the Lovable preview, data import, and verification are accepted","status":"pending","next_action":"After acceptance, update the source domain/DNS and any external callers if the user chooses cutover"},
-    {"capability":"verification","source":"Source feature inventory","outcome":"No migration verification has been completed yet","status":"pending","next_action":"Verify build, public pages, quote submission, partner/admin access, and representative data writes"}
+    {
+      "capability": "application code, routes, and assets",
+      "source": "Cloudflare Worker static site",
+      "outcome": "Recreated the public agency website, 13-project portfolio, quote form, partner program, dashboards, admin tools, logo, and 12 hosted project previews.",
+      "status": "verified",
+      "next_action": "None for preview; keep source-domain cutover pending until user acceptance."
+    },
+    {
+      "capability": "database schema",
+      "source": "Cloudflare D1 schema.sql",
+      "outcome": "Moved the application schema and access rules to Lovable Cloud; verified 13 projects and the private R1700 partner price.",
+      "status": "verified",
+      "next_action": "None for the supplied schema."
+    },
+    {
+      "capability": "application records",
+      "source": "D1; no record export attached; schema contains 13 portfolio seed rows and the partner package price",
+      "outcome": "Imported the supplied portfolio and price seed rows. Existing partners, leads, conversions, settings beyond the supplied price, and other D1 records remain pending.",
+      "status": "pending",
+      "next_action": "After preview, request CSV or JSON exports of the original D1 application tables; sanitize before reading or importing."
+    },
+    {
+      "capability": "authentication identities",
+      "source": "D1 users and sessions; no export attached",
+      "outcome": "Replaced sign-in with Cloud email/password authentication and confirmed-email setup. Legacy identities and profiles are not imported yet; old passwords and sessions do not carry over.",
+      "status": "pending",
+      "next_action": "Request the original users export with original IDs, emails, profile fields, roles, and memberships; then map identities and verify first-login email/password setup."
+    },
+    {
+      "capability": "authorization",
+      "source": "Worker admin-email and partner-role checks",
+      "outcome": "Rebuilt roles in a protected separate table and added row access policies plus server-only partner/admin actions. Signed-out partner/admin pages were verified to hide private sections; signed-in authorization remains unverified without a confirmed account.",
+      "status": "pending",
+      "next_action": "Verify partner and administrator access after a confirmed account or sanitized user export is available."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "R2 thumbnail bucket; no object export attached; archive includes the agency logo",
+      "outcome": "Hosted the supplied logo and 12 live-site preview captures. The original R2 uploads were not attached; the Urbanfield source URL currently returns 404.",
+      "status": "pending",
+      "next_action": "Request any existing R2 thumbnail exports after preview and an updated Urbanfield URL if it should have a live preview."
+    },
+    {
+      "capability": "external providers",
+      "source": "Source code and wrangler.jsonc",
+      "outcome": "No payment, email, analytics, or other application provider was detected. WhatsApp, Instagram, TikTok, and portfolio links were retained.",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Worker /api handlers",
+      "outcome": "Replaced internal APIs with TanStack server functions. Public portfolio, referral validation, and quote submission were exercised; private partner/admin actions are protected but await signed-in verification.",
+      "status": "in_progress",
+      "next_action": "Verify partner/admin flows after a confirmed account is available."
+    },
+    {
+      "capability": "callbacks and webhooks",
+      "source": "Source routes and configuration",
+      "outcome": "None detected.",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "schedules and triggers",
+      "source": "Source routes and configuration",
+      "outcome": "No schedules detected. Auth-user lifecycle trigger was recreated for partner/admin role assignment.",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "secrets",
+      "source": "Cloudflare Worker configuration",
+      "outcome": "Replaced ADMIN_SETUP_CODE with email-confirmed access for the original administrator email; no source secret value was included or requested.",
+      "status": "verified",
+      "next_action": "None; the administrator must confirm their email before the account receives administrator access."
+    },
+    {
+      "capability": "cutover",
+      "source": "Cloudflare deployment and domain configuration",
+      "outcome": "The original deployment and domain remain untouched until the Lovable preview, data import, and verification are accepted.",
+      "status": "pending",
+      "next_action": "After acceptance, update the original domain/DNS and any external callers if the user chooses cutover."
+    },
+    {
+      "capability": "verification",
+      "source": "Source feature inventory",
+      "outcome": "Build passed; seven tests passed; public routes, all 13 portfolio cards, 12 hosted thumbnails, quote submission/readback, mobile overflow, and signed-out partner/admin gates were verified. Signed-in role flows await a confirmed account.",
+      "status": "in_progress",
+      "next_action": "Verify partner/admin access and data reads/writes after the source user export or a confirmed account is available."
+    }
   ]
 }
