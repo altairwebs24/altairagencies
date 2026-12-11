@@ -632,6 +632,7 @@ export function SignInPage() {
             {busy ? "Signing in…" : "Sign in"} <ArrowRight aria-hidden="true" />
           </Button>
           <p className="agency-form-footnote">New to the program? <Link to="/affiliates">Apply to become a partner</Link></p>
+          <p className="agency-form-footnote">Administrator account? <Link to="/admin-setup">Set it up here</Link></p>
         </form>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  ADMIN_EMAIL,
   PARTNER_PACKAGE_PRICE_ZAR,
   PAYOUT_OPTIONS,
   REFERRAL_TTL_MS,
@@ -9,6 +10,10 @@ import {
 } from "@/lib/business-rules";
 
 describe("Altairagency24 business rules", () => {
+  it("reserves administrator access for the specified email address", () => {
+    expect(ADMIN_EMAIL).toBe("Altairwebs24@gmail.com");
+  });
+
   it("keeps the partner-only website price at R1700", () => {
     expect(PARTNER_PACKAGE_PRICE_ZAR).toBe(1700);
   });
